@@ -1,56 +1,115 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="washi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>おすすめアイテム(サンプル)｜おすすめLPビルダー 自動更新デモ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Antique&display=swap" rel="stylesheet">
 <style>
-:root{
---paper:#EFEAE0;
---ink:#16213A;
---accent:#C9972E;
---accent-deep:#9C7620;
---line:#D8D0BF;
---muted:#6B6558;
---panel:#FFFFFF;
+/* ===================================================================
+   テーマ切り替え(2026-11-09 追加)
+   data-theme="washi" (デフォルト・現行の見た目) / "natural" / "mode"
+   generator.htmlの「デザイン」セクションでワンタップで切り替えられる。
+   既存の配布先ページ(data-theme未指定)は自動的に washi になり、見た目は変わらない。
+   =================================================================== */
+:root,
+[data-theme="washi"]{
+  --paper:#EFEAE0;
+  --ink:#16213A;
+  --accent:#C9972E;
+  --accent-deep:#9C7620;
+  --line:#D8D0BF;
+  --muted:#6B6558;
+  --panel:#FFFFFF;
+  --font-disp:"Zen Old Mincho",serif;
+  --font-body:"Zen Kaku Gothic New",sans-serif;
+  --radius:0px;
+  --gap:18px;
+  --inner-pad:56px 24px 80px;
+  --letter-tight:normal;
+}
+[data-theme="natural"]{
+  --paper:#F7F3EA;
+  --ink:#3A3A2E;
+  --accent:#7C9473;
+  --accent-deep:#5E7656;
+  --line:#E3DCC8;
+  --muted:#8A8370;
+  --panel:#FFFDF7;
+  --font-disp:"Shippori Mincho",serif;
+  --font-body:"Zen Maru Gothic",sans-serif;
+  --radius:14px;
+  --gap:24px;
+  --inner-pad:64px 24px 88px;
+  --letter-tight:normal;
+}
+[data-theme="mode"]{
+  --paper:#15161A;
+  --ink:#F3F3F0;
+  --accent:#C9A74A;
+  --accent-deep:#E7CB7A;
+  --line:#33343A;
+  --muted:#9A9AA2;
+  --panel:#1E1F24;
+  --font-disp:"Shippori Antique",sans-serif;
+  --font-body:"Noto Sans JP",sans-serif;
+  --radius:0px;
+  --gap:14px;
+  --inner-pad:48px 24px 72px;
+  --letter-tight:-.01em;
 }
 *{box-sizing:border-box;}
 body{
 margin:0;
 background:var(--paper);
 color:var(--ink);
-font-family:"Zen Kaku Gothic New",sans-serif;
+font-family:var(--font-body);
+letter-spacing:var(--letter-tight);
 -webkit-font-smoothing:antialiased;
+transition:background .2s,color .2s;
 }
-h1,h2,.disp{font-family:"Zen Old Mincho",serif;}
-.lp-inner{max-width:900px;margin:0 auto;padding:56px 24px 80px;}
+h1,h2,.disp{font-family:var(--font-disp);}
+.lp-inner{max-width:900px;margin:0 auto;padding:var(--inner-pad);}
 .lp-disclosure{max-width:900px;margin:0 auto;padding:10px 24px 0;font-size:11px;color:var(--muted);letter-spacing:.02em;}
 .lp-hero{text-align:center;margin-bottom:48px;}
 .lp-hero .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--accent-deep);font-weight:700;text-transform:uppercase;}
 .lp-hero h2{font-size:clamp(22px,3.4vw,32px);margin:10px 0 12px;}
 .lp-hero p{color:var(--muted);font-size:14px;max-width:480px;margin:0 auto;line-height:1.8;}
-.demo-badge{display:inline-block;margin-top:18px;padding:8px 18px;background:var(--accent);color:#fff;font-size:12px;letter-spacing:.05em;}
+.demo-badge{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:var(--radius);background:var(--accent);color:#fff;font-size:12px;letter-spacing:.05em;}
 .lp-premium-section{margin-top:56px;padding-top:36px;border-top:1px solid var(--line);}
 .lp-premium-section:empty{display:none;}
 .lp-premium-section .section-tag{font-size:11px;letter-spacing:.14em;color:var(--accent-deep);text-transform:uppercase;margin-bottom:8px;}
-.lp-premium-section h3{font-family:"Zen Old Mincho",serif;font-size:19px;margin:0 0 18px;}
-.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;}
-.rec-card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:box-shadow .15s;}
+.lp-premium-section h3{font-family:var(--font-disp);font-size:19px;margin:0 0 18px;}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap);}
+.rec-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .15s;}
 .rec-card:hover{box-shadow:0 10px 26px rgba(22,33,58,.10);}
 .rec-card a{text-decoration:none;}
-.rec-card a.rec-cta{color:#fff;}
-.rec-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#E7E2D4;}
+.rec-card a.rec-cta{color:var(--paper);}
+.rec-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--line);}
 .rec-card-body{padding:14px 14px 16px;}
 .rec-card-copy{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 10px;min-height:34px;}
-.rec-cta{display:block;text-align:center;padding:9px;background:var(--ink);color:#fff;font-size:12.5px;text-decoration:none;letter-spacing:.03em;}
+.rec-cta{display:block;text-align:center;padding:9px;border-radius:var(--radius);background:var(--ink);color:var(--paper);font-size:12.5px;text-decoration:none;letter-spacing:.03em;}
 .update-note{max-width:900px;margin:32px auto 0;padding:16px 20px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8;}
 .update-note strong{color:var(--ink);}
 .lp-footer-disclosure{max-width:900px;margin:40px auto 0;padding:16px 24px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8;}
+
+[data-theme="mode"] .demo-badge{color:#15161A;}
+/* 来訪者が見た目を試せる切替バー(サンプル専用。雛形・顧客ページには付けない) */
+.theme-bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);}
+.theme-bar .tb-label{margin-right:4px;}
+.theme-bar button{font:inherit;font-size:12px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);background:transparent;color:var(--ink);cursor:pointer;}
+.theme-bar button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.theme-bar button:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
 </style>
 </head>
 <body>
+<div class="theme-bar" role="group" aria-label="デザインの切り替え">
+<span class="tb-label">デザインを切り替えて、イメージしてみてください：</span>
+<button type="button" data-t="washi" aria-pressed="true">和紙</button>
+<button type="button" data-t="natural" aria-pressed="false">ナチュラル</button>
+<button type="button" data-t="mode" aria-pressed="false">モード</button>
+</div>
 <div class="lp-disclosure">本ページはアフィリエイト広告を利用しています。</div>
 <div class="lp-inner">
 <!-- GENERATED_CONTENT_START -->
@@ -112,5 +171,15 @@ h1,h2,.disp{font-family:"Zen Old Mincho",serif;}
 本ページで紹介している商品リンクには、アフィリエイトプログラム（成果報酬型広告）によるリンクが含まれています。リンク先での購入等により、当サイト運営者が紹介料を受け取る場合があります。商品の価格・在庫状況等は変動することがありますので、詳細は各リンク先のページでご確認ください。
 </div>
 </div>
+<script>
+(function(){
+  var bar=document.querySelector('.theme-bar');
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]'); if(!b) return;
+    document.documentElement.setAttribute('data-theme',b.getAttribute('data-t'));
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  });
+})();
+</script>
 </body>
 </html>
